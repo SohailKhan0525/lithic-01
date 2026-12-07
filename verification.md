@@ -25,3 +25,7 @@
 - Production build passed and browser checks passed at 1440, 768, 390 and 320 CSS px. Each page presented eight sections, eight actual character-art titles, and no horizontal overflow. Every visible text character was printable ASCII or layout whitespace.
 - Confirmed zero buttons, links, forms, custom focus targets or video controls. No visible image, SVG or canvas is used in the main content.
 - Confirmed the glyphs in the Gemini reel changed in both scroll directions and all widths reached the final frame, 240. The hero resolved from partial to full ASCII; focal rays, cutaway and iris changed their actual text with scroll.
+
+## Gallery edition
+- Production build passed. Checked eight sections, no ASCII elements, rounded links and cards, the actual portrait asset, no horizontal page overflow at 1440, 768, 390 and 320 CSS px, and forward/reverse seeking through frame 240.
+- Verified keyboard activation of the film link, native horizontal scroll of the material cards, and the field-notes download. A separate desktop browser check exercised the shared nav pill, pointer-driven spotlight and finite border sweep. These checks used Chromium, not a physical phone.

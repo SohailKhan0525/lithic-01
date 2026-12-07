@@ -27,3 +27,8 @@ The artwork is rendered with printable ASCII characters. The first Gemini frame 
 
 ### Read-only ASCII edition
 The landing page now reads like an optical terminal printout. The masthead, headings, copy, labels, diagrams, film and footer are built from printable ASCII. Headings have real accessible names. There are no links, buttons, forms, or video controls on the page. Ordinary scrolling is the only input. The Gemini clip remains the source for the live character reel; the cutaway, iris and light path change character by character.
+
+### Gallery edition (current)
+The current landing page replaces the read-only ASCII experiment with the original Gemini footage, rounded content cards, native anchor actions, a vertical optical sequence, and a horizontal material gallery. GSAP handles the slow section reveals and scroll-scrubbed film; Motion handles navigation and button feedback.
+
+Three independently authored adaptations are documented in the [design plan](design-plan.md): 21st's shared active pill, Aceternity's pointer-tracked card spotlight, and Magic UI's perimeter beam. No registry installers, remote UI-library assets, or third-party component source are required.

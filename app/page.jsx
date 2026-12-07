@@ -1,89 +1,78 @@
 import Experience from './experience';
-import poster from './ascii-poster';
-import {lightPlate,anatomyPlate,irisPlate,materialPlate} from './ascii-grid';
-import {banner} from './ascii-type';
-import {ChapterSignal,PageSignal} from './ascii-caption';
-
-function Heading({word, primary=false}){
- const H=primary?'h1':'h2';
- return <H className={'ascii-title'+(primary?' is-main':'')} aria-label={word}><span aria-hidden="true" data-type-plate>{banner(word)}</span></H>;
-}
-function Prompt({children}){return <p className="prompt"><span aria-hidden="true">{'|>'}</span><span>{children}</span></p>}
-function Frame({title,columns,className='',children}){
- return <figure className={'ascii-frame '+className} style={{'--cols':columns}}>
-   <div className="frame-rule" aria-hidden="true">{'+--------------------------------------------------------------------------------------------------------------------------------+'}</div>
-   <div className="art-surface">{children}</div>
-   <figcaption>{'| '+title+' |'}</figcaption>
- </figure>;
-}
-const materials=[
- ['aluminium','01 / ANODIZED ALUMINIUM','A low-glare barrel with a positive grip.'],
- ['glass','02 / COATED OPTICAL GLASS','The warm reflection describes the surface, not the color of the image.'],
- ['index','03 / VERMILION INDEX','A single reference mark you can pick out at a glance.'],
+import {Action,Header} from './optics-ui';
+const swatches=[
+ ['metal','01','Anodized aluminium','Fine ridges help you find grip without looking away. A matte surface keeps reflections quiet.'],
+ ['glass','02','Coated optical glass','The warm sheen is a reflection at the surface, not a color filter on the result.'],
+ ['marking','03','Vermilion index','A single orange reference mark makes the position of the barrel easy to read.'],
 ];
+const parts=[
+ ['01','Focus ring','The ridged surface your hand finds first.'],
+ ['02','Front element','The first interface between the scene and the lens.'],
+ ['03','Iris assembly','Nine overlapping blades change the opening.'],
+ ['04','Rear group','The final optical group before the image plane.'],
+];
+const attributes=[['Focal length','50 mm concept'],['Focus','Manual rotation'],['Aperture','Nine-blade design'],['Finish','Matte obsidian'],['Status','Fictional design study']];
+const Angle=({children})=><span className="eyebrow">{children}</span>;
 export default function Page(){return <>
- <header className="console-header">
-   <span>{'[:+] LITHIC / 01'}</span><span>OPTICAL STUDY.TXT</span><span>{'[ READ ONLY ]'}</span>
-   <PageSignal/>
- </header>
- <main className="console-shell">
-  <section className="hero console-section" aria-label="LITHIC 01">
-   <ChapterSignal number="00" tag="INITIALIZE"/>
-   <div className="console-split hero-grid">
-    <div className="terminal-copy">
-     <p className="terminal-kicker">:: INDEPENDENT OPTICAL STUDY</p>
-     <Heading word="LITHIC" primary/>
-     <Prompt>Light, held.</Prompt>
-     <Prompt>A fictional 50 mm manual lens, drawn one character at a time. Find the glass, the aperture and the parts that move.</Prompt>
-     <p className="passive-scroll">{'v   SCROLL TO READ   v'}</p>
+ <span id="top"/>
+ <a className="skip" href="#main">Skip to content</a>
+ <Header/>
+ <main id="main">
+   <section className="hero wrap-dark" aria-labelledby="title">
+    <div className="hero-grid panel wrap"><div className="hero-beam" aria-hidden="true"/>
+     <div className="hero-copy">
+      <Angle>Independent design study</Angle>
+      <h1 id="title">A lens,<br/><em>in motion.</em></h1>
+      <p>A fictional 50 mm manual lens, from the first reflection to the smallest moving part.</p>
+      <div className="actions"><Action href="#film">Explore the film</Action><Action href="#anatomy" variant="ghost">Explore the cutaway</Action></div>
+     </div>
+     <div className="hero-media">
+       <img src="/film-gemini-poster.webp" alt="The fictional LITHIC lens, with a black ridged barrel and amber glass" width="1280" height="720" fetchPriority="high"/>
+       <p className="image-credit"><span>01 / LITHIC</span><span>Gemini film still</span></p>
+     </div>
     </div>
-    <Frame columns={80} title="PLATE 01 / LENS PORTRAIT / GEMINI SOURCE" className="hero-frame">
-      <pre className="ascii-art" id="ascii-hero" role="img" aria-label="ASCII portrait of the LITHIC lens">{poster}</pre>
-    </Frame>
-   </div>
-  </section>
-  <section className="console-section console-split section-duo" id="intent">
-   <ChapterSignal number="01" tag="OPTICAL PATH"/>
-   <div className="terminal-copy"><Heading word="INTENT"/><Prompt>A lens gathers light before the camera records it. In this simplified diagram, incoming rays meet at one point.</Prompt></div>
-   <Frame columns={50} title="INCIDENT LIGHT > FOCUS PLANE"><pre className="ascii-art" id="ascii-light" aria-hidden="true">{lightPlate()}</pre></Frame>
-  </section>
-  <section className="console-section film" id="film">
-   <ChapterSignal number="02" tag="FRAME BUFFER"/>
-   <div className="film-sticky">
-    <div className="terminal-copy film-title"><Heading word="REEL"/><Prompt>Scroll down to turn the lens. Scroll back up to reverse the shot.</Prompt><p className="terminal-kicker">:: GEMINI / 10 SEC</p></div>
-    <Frame columns={80} title="ORIGINAL GEMINI CLIP / PRINTABLE ASCII" className="film-frame">
-     <pre className="ascii-art" id="ascii-film" aria-hidden="true">{poster}</pre>
-     <video id="film-video" muted playsInline preload="metadata" src="/lithic-gemini-v2.mp4" aria-hidden="true"/>
-    </Frame>
-    <div className="film-bar"><span>FRAME <b id="film-tick">001</b> / 240</span><div aria-hidden="true" className="film-meter"><span>------------------------------------------------------------</span><b id="film-meter">============================================================</b></div><span>{'<< SCRUB >>'}</span></div>
-   </div>
-  </section>
-  <section className="console-section console-split section-duo" id="anatomy">
-   <ChapterSignal number="03" tag="MECHANICAL ASSEMBLY"/>
-   <div className="terminal-copy"><Heading word="PARTS"/><Prompt>Scroll to separate the four parts along one optical axis.</Prompt><ol className="number-list"><li>Focus ring</li><li>Front element</li><li>Iris assembly</li><li>Rear group</li></ol></div>
-   <Frame columns={68} title="EXPLODED VIEW / FRONT > REAR"><pre className="ascii-art" id="ascii-cut" aria-hidden="true">{anatomyPlate()}</pre></Frame>
-  </section>
-  <section className="console-section console-split section-duo" id="aperture">
-   <ChapterSignal number="04" tag="DIAPHRAGM"/>
-   <div className="terminal-copy"><Heading word="IRIS"/><Prompt>Closing the iris narrows the opening and lets less light through. A smaller aperture can keep more of a scene in focus.</Prompt></div>
-   <Frame columns={53} title="NINE BLADE STUDY / OPEN > CLOSED"><pre className="ascii-art" id="ascii-iris" aria-hidden="true">{irisPlate()}</pre></Frame>
-  </section>
-  <section className="console-section" id="materials">
-   <ChapterSignal number="05" tag="SURFACE SAMPLES"/>
-   <div className="terminal-copy wide-copy"><Heading word="FINISH"/><Prompt>Three surfaces. Three different jobs.</Prompt></div>
-   <div className="texture-row">{materials.map(([type,label,description])=><article key={type} className={'texture texture-'+type}><Frame columns={42} title={label}><pre className="ascii-art" aria-hidden="true">{materialPlate(type)}</pre></Frame><Prompt>{description}</Prompt></article>)}</div>
-  </section>
-  <section className="console-section console-split section-duo" id="notes">
-   <ChapterSignal number="06" tag="REFERENCE PLATE"/>
-   <div className="terminal-copy"><Heading word="NOTES"/><Prompt>Concept targets only. These are not measured or production specifications.</Prompt></div>
-   <dl className="spec-grid">{[['FOCAL LENGTH','50 MM'],['FOCUS','MANUAL ROTATION'],['APERTURE','NINE BLADES'],['FINISH','MATTE OBSIDIAN'],['STATUS','DESIGN CONCEPT']].map(([key,value])=><div key={key} className="note-row"><dt>{'| '+key}</dt><dd>{value+' |'}</dd></div>)}</dl>
-  </section>
-  <section className="console-section console-split section-duo" id="sheet">
-   <ChapterSignal number="07" tag="END OF FILE"/>
-   <div className="terminal-copy"><Heading word="EOF"/><Prompt>A fictional lens. A real design study.</Prompt><p className="terminal-kicker">:: TRANSMISSION COMPLETE</p></div>
-   <Frame columns={53} title="LITHIC 01 / END PLATE"><pre className="ascii-art" id="ascii-end" aria-hidden="true">{irisPlate(.81)}</pre></Frame>
-  </section>
+    <div className="wrap hero-index"><span>Optical study 001</span><span><i aria-hidden="true"/> 50 mm / Manual focus</span><span>Concept, not a production lens</span></div>
+   </section>
+   <section className="wrap spaced intro" id="intent">
+    <div className="intro-heading"><Angle>01 / The intent</Angle><h2 data-reveal>The lens makes<br/>the <em>first decision.</em></h2><p className="lead">Before light reaches the sensor, the lens has already shaped it. This study follows three steps in that journey.</p></div>
+    <div className="intents">
+     <article className="mini-card panel" data-card><span>01</span><div><h3>Receive</h3><p>Light from the scene reaches the front element.</p></div></article>
+     <article className="mini-card panel" data-card><span>02</span><div><h3>Shape</h3><p>The iris decides how much light passes through.</p></div></article>
+     <article className="mini-card panel" data-card><span>03</span><div><h3>Resolve</h3><p>The optical groups bring the light toward the image plane.</p></div></article>
+    </div>
+   </section>
+   <section className="film band-dark" id="film" aria-label="The lens film">
+    <div className="wrap film-lead"><div><Angle>02 / Macro film</Angle><h2 data-reveal>Follow the light.</h2></div><p>The full ten-second Gemini film. Scroll down to advance, or back up to reverse the shot.</p></div>
+    <div className="wrap film-sticky">
+     <figure className="film-card panel">
+      <div className="film-screen"><video id="film-video" muted playsInline preload="metadata" poster="/film-gemini-poster.webp" src="/lithic-gemini-v2.mp4" aria-label="Gemini film of the LITHIC lens turning slowly"/></div>
+      <figcaption className="film-bar"><span>Frame <b id="film-tick">001</b> / 240</span><span className="film-meter" aria-hidden="true"><i id="film-meter"/></span><span>Scroll to explore</span></figcaption>
+     </figure>
+    </div>
+   </section>
+   <section className="wrap spaced anatomy" id="anatomy">
+    <div className="section-head"><div><Angle>03 / Under the barrel</Angle><h2 data-reveal>Four parts.<br/><em>One axis.</em></h2></div><p className="lead">The barrel sits on the outside. Inside, the iris and two optical groups shape the light. Scroll to separate them.</p></div>
+    <div className="cut-art panel" aria-hidden="true"><span className="cut-axis"/><div className="cut-fallback"><i/><i/><i/><i/></div><div id="cut-render"/><div className="cut-readout"><span>Assembly study</span><span className="cut-progress"><i/></span><span id="cut-step">Assembled</span></div></div>
+    <div className="part-grid">{parts.map(([n,part,description])=><article className="part panel" data-card key={n}><span>{n}</span><h3>{part}</h3><p>{description}</p></article>)}</div>
+   </section>
+   <section className="wrap spaced aperture" id="aperture">
+    <div className="iris-panel panel" aria-hidden="true">
+      <svg viewBox="0 0 360 360"><defs><clipPath id="iris-clip"><circle cx="180" cy="180" r="121"/></clipPath><radialGradient id="iris-light"><stop stopColor="#ffe1a3"/><stop offset="1" stopColor="#8b3f1c"/></radialGradient></defs><circle cx="180" cy="180" r="164" fill="none" stroke="#957760" strokeDasharray="2 5"/><circle cx="180" cy="180" r="141" fill="#2a231f" stroke="#806254"/><circle cx="180" cy="180" r="118" fill="url(#iris-light)"/><g clipPath="url(#iris-clip)">{Array.from({length:9},(_,i)=><g key={i} transform={'rotate('+i*40+' 180 180)'}><path className="blade" d="M180 49C238 40 301 67 320 118L328 180C257 112 222 124 204 175L200 187C177 177 154 150 154 105Z" fill={i%2?'#43352e':'#362a25'} stroke="#8e7361" strokeWidth=".8"/></g>)}</g><circle cx="180" cy="180" r="121" fill="none" stroke="#ac8f76"/></svg><span>Aperture study / 09 blades</span>
+    </div>
+    <div><Angle>04 / The iris</Angle><h2 data-reveal>Less light.<br/><em>More depth.</em></h2><p className="lead">An iris narrows the opening as its blades overlap. All else equal, a smaller aperture can keep more of the scene acceptably sharp.</p></div>
+   </section>
+   <section className="spaced materials" id="materials">
+    <div className="wrap section-head"><div><Angle>05 / Material samples</Angle><h2 data-reveal>Built to<br/><em>be handled.</em></h2></div><p className="lead">The barrel, the glass, and the index each do a different job.</p></div>
+    <div className="wrap material-viewport" role="region" aria-label="Material samples, scroll horizontally" tabIndex={0}><div className="material-rail">{swatches.map(([type,n,title,description])=><article key={type} className="material-card panel" data-card><div className={'swatch '+type} aria-hidden="true"><i/></div><div className="material-copy"><span>{n}</span><h3>{title}</h3><p>{description}</p></div></article>)}</div></div>
+   </section>
+   <section className="wrap spaced notes" id="notes">
+     <div><Angle>06 / Field notes</Angle><h2 data-reveal>The reference <em>plate.</em></h2><p className="lead">These are design targets for an imagined lens, not measured specifications.</p><div className="actions"><Action href="/lithic-01-field-notes.txt" variant="ink" download>Download field notes</Action></div></div>
+     <dl className="spec panel" data-card>{attributes.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+   </section>
+   <section className="closing band-dark" id="closing">
+    <div className="wrap closing-panel panel"><div className="closing-glow" aria-hidden="true"/><Angle>07 / LITHIC 01</Angle><h2 data-reveal>Look <em>closer.</em></h2><p>A fictional lens. A real design study.</p><Action href="#film" variant="ghost">Return to the film</Action></div>
+   </section>
  </main>
- <footer className="console-footer"><span>{'[ LITHIC / 01 ]'}</span><span>END OF OPTICAL STUDY.TXT</span></footer>
+ <footer className="wrap footer"><a className="brand" href="#top"><i aria-hidden="true"/>LITHIC <sup>01</sup></a><span>Independent optical study</span><a href="#top">Back to top</a></footer>
  <Experience/>
  </>}
