@@ -1,1 +1,61 @@
-{"route":"/","sections":[{"id":"hero","selector":".hero","family":"type mask and WebGL orbit"},{"id":"intent","selector":"#intent","family":"optical ring expansion"},{"id":"film","selector":"#film","family":"reversible GSAP ScrollTrigger video seek"},{"id":"anatomy","selector":"#anatomy","family":"scroll-linked exploded assembly"},{"id":"aperture","selector":"#aperture","family":"nine-blade SVG rotation"},{"id":"materials","selector":"#materials","family":"scroll-linked macro texture offset"},{"id":"notes","selector":"#notes","family":"staggered ruled rows"},{"id":"closing","selector":"#sheet","family":"type mask and delayed CTA"}],"assets":{"film":"Local original procedural 3D ray trace; 192 silent frames at 24 fps","hero":"Three.js geometry with GLSL coating and authored SVG fallback"}}
+{
+  "route": "/",
+  "sections": [
+    {
+      "id": "hero",
+      "selector": ".hero",
+      "family": "type mask and WebGL orbit",
+      "motion": "finite signal and CTA gestures"
+    },
+    {
+      "id": "intent",
+      "selector": "#intent",
+      "family": "optical ring expansion",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "film",
+      "selector": "#film",
+      "family": "reversible GSAP ScrollTrigger video seek",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "anatomy",
+      "selector": "#anatomy",
+      "family": "scroll-linked exploded assembly",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "aperture",
+      "selector": "#aperture",
+      "family": "nine-blade SVG rotation",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "materials",
+      "selector": "#materials",
+      "family": "GSAP scroll-linked light sweep and label stagger",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "notes",
+      "selector": "#notes",
+      "family": "staggered ruled rows",
+      "motion": "once-in-view chapter stroke"
+    },
+    {
+      "id": "closing",
+      "selector": "#sheet",
+      "family": "GSAP typography mask, light drift and closing note",
+      "motion": "once-in-view chapter stroke"
+    }
+  ],
+  "assets": {
+    "film": "Sohail’s Gemini-generated 1280×720 landscape orbit; 240 silent frames at 24 fps, watermark preserved.",
+    "hero": "Three.js geometry with GLSL coating and authored SVG fallback"
+  },
+  "navigation": {
+    "gsap": "scene timelines",
+    "motion": "spring scroll progress, chapter marker, gestures"
+  }
+}

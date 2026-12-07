@@ -12,3 +12,6 @@ An original, fictional manual lens design study. An eight-section editorial site
 Run `npm ci && npm run dev`. Run `npm run build` to generate the static production export. To regenerate the film and poster, use `bash scripts/render-film.sh` with g++, OpenMP, and ffmpeg.
 
 See [the design plan](design-plan.md) for section and motion intent.
+
+### Gemini motion revision
+The deployed edit uses Sohail's generated Gemini clip, re-encoded for silent web playback and scroll seeking. The visible Gemini mark is preserved. The original procedural film and renderer remain in source as provenance, but are not used by the route. GSAP owns scene choreography and Motion for React owns navigation, chapter indicators and link feedback.

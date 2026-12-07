@@ -4,3 +4,9 @@
 - Cloud Chrome at width 1363 CSS px: eight semantic content sections, document width 1348 px, visual hero inspected. Activated the study link and scrubbed forward and backward in the film section. The actual HTML video playhead moved from 0 to 5.94 seconds and back to 3.34 seconds, with the displayed frame tracking 001 → 144 → 081. Video readiness was 4 and duration was 8 seconds.
 - The cloud browser reported WebGL disabled, so it displayed the no-WebGL artwork. Native GPU rendering and a physical phone have not been verified in that browser. Responsive layouts and code-drawn no-WebGL alternatives are included.
 - MP4: 800×450, 24 fps, 192 frames, 8 seconds, no audio, approximately 205 KB. Original procedural render; the Gemini generation did not provide an asset.
+
+## Gemini motion update
+- Production build passed locally; Chromium exercised 1366px, 390px and 320px viewports.
+- The real Gemini clip displayed frames 042 → 190 → 077 → 240 during forward, reverse and end seeks. Actual presented frame updated the counter.
+- Eight sections rendered, film chapter stroke and sticky navbar progress updated, and footer back-to-top returned to the document start. No horizontal overflow at the tested widths.
+- Both WebGL canvases mounted in software-rendered Chromium. These checks did not use a physical phone or hardware GPU.

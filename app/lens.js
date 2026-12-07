@@ -18,7 +18,7 @@ export function makeLens(el,cut=false){
  void main(){vec4 q=modelViewMatrix*vec4(position,1.0);p=position; nv=normalize(normalMatrix*normal);eye=normalize(-q.xyz);gl_Position=projectionMatrix*q;}`,
  fragmentShader:`
  varying vec3 nv; varying vec3 eye; varying vec3 p;
- void main(){vec3 n=normalize(nv);float f=1.-abs(dot(n,normalize(eye)));float r=length(p.xz);float shine=exp(-pow((p.x+.27)*2.0,2.)-pow((p.z-.22)*6.8,2.));float streak=exp(-pow((p.z+p.x*.57-.1)*14.,2.))*.43;vec3 c=mix(vec3(.064,.033,.066),vec3(.7,.32,.13),pow(f,1.7));c+=vec3(1.,.57,.29)*(shine*.41+streak)*smoothstep(.68,.11,r);c+=vec3(.54,.14,.055)*exp(-abs(r-.57)*32.)*.4;gl_FragColor=vec4(c,1.);}`});
+ void main(){vec3 n=normalize(nv);float f=1.-abs(dot(n,normalize(eye)));float r=length(p.xz);float sx=(p.x+.27)*2.;float sz=(p.z-.22)*6.8;float st=(p.z+p.x*.57-.1)*14.;float shine=exp(-sx*sx-sz*sz);float streak=exp(-st*st)*.43;vec3 c=mix(vec3(.064,.033,.066),vec3(.7,.32,.13),pow(f,1.7));c+=vec3(1.,.57,.29)*(shine*.41+streak)*(1.-smoothstep(.11,.68,r));c+=vec3(.54,.14,.055)*exp(-abs(r-.57)*32.)*.4;gl_FragColor=vec4(c,1.);}`});
  function ring(parent,outer,inner,depth,y,mat){
    const g=new T.LatheGeometry([v(inner,-depth/2),v(outer-.025,-depth/2),v(outer,-depth/2+.025),v(outer,depth/2-.025),v(outer-.025,depth/2),v(inner,depth/2),v(inner,-depth/2)],96);
    const m=new T.Mesh(g,mat);m.position.y=y;parent.add(m);return m;

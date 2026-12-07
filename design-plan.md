@@ -10,3 +10,15 @@ Direction: wet obsidian, high-gloss amber, paper type, instrument orange. One gi
 7. Field notes: mechanism and dimensions are illustrative; stagger ruled rows.
 8. Final: folded type composition; download the real concept sheet.
 Use responsive sections without wheel interception, keyboard anchors, a no-WebGL SVG plate, and static motion preference support. Test scroll progress and reverse seek in desktop and mobile.
+
+## Gemini motion revision
+- Navbar: Motion spring on reading progress, chapter marker shared layout, and link hover/tap. No scroll interception.
+- Hero: GSAP headline mask, lens/grid depth; Motion's finite warm signal and CTA gestures.
+- Intent: GSAP optical-path expansion; Motion index stroke.
+- Film: GSAP scrub of the actual 240-frame Gemini orbit; Motion index stroke. Counter reports presented frames. Source watermark remains visible; audio is removed for the silent film.
+- Anatomy: GSAP exploded geometry and staggered captions; Motion index stroke.
+- Iris: GSAP scrub of the nine-blade closing gesture; Motion index stroke.
+- Materials: GSAP animated light sweep and staggered labels; Motion index stroke.
+- Field notes: GSAP stepped rows; Motion index stroke.
+- Takeaway: GSAP background drift and typography; Motion index stroke and download link gestures.
+- Footer: Motion spring on the back-to-top link.
