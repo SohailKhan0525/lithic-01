@@ -1,5 +1,7 @@
 # LITHIC / 01
 
+[Live site](https://lithic-01.vercel.app/)
+
 An original, fictional manual lens design study. An eight-section editorial site with a reversible macro film, an exploded WebGL model, and an animated iris.
 
 - Next.js, React, Three.js, and GSAP ScrollTrigger.

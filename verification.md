@@ -1,0 +1,6 @@
+# Verification
+- Local `npm run build`: Next.js production compile and static export.
+- The linked Vercel production deployment reached READY and served the page at https://lithic-01.vercel.app/.
+- Cloud Chrome at width 1363 CSS px: eight semantic content sections, document width 1348 px, visual hero inspected. Activated the study link and scrubbed forward and backward in the film section. The actual HTML video playhead moved from 0 to 5.94 seconds and back to 3.34 seconds, with the displayed frame tracking 001 → 144 → 081. Video readiness was 4 and duration was 8 seconds.
+- The cloud browser reported WebGL disabled, so it displayed the no-WebGL artwork. Native GPU rendering and a physical phone have not been verified in that browser. Responsive layouts and code-drawn no-WebGL alternatives are included.
+- MP4: 800×450, 24 fps, 192 frames, 8 seconds, no audio, approximately 205 KB. Original procedural render; the Gemini generation did not provide an asset.

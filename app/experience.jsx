@@ -18,6 +18,8 @@ export default function Experience(){
    video.addEventListener('loadeddata',loaded);video.addEventListener('loadedmetadata',loaded);video.addEventListener('seeked',seek);loaded();
    cleanVideo=()=>{video.removeEventListener('loadeddata',loaded);video.removeEventListener('loadedmetadata',loaded);video.removeEventListener('seeked',seek);};
    if(reduced)return;
+   gsap.to('.hero-still',{rotate:-7,scale:1.1,yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.35}});
+   gsap.fromTo('.cut-still i',{xPercent:i=>(1.5-i)*56,scaleX:.82},{xPercent:i=>(i-1.5)*22,scaleX:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#anatomy',start:'top 80%',end:'bottom 42%',scrub:.35}});
    gsap.timeline({defaults:{duration:.9,ease:'power3.out'}}).from('.hero h1',{yPercent:16,clipPath:'inset(0 0 80% 0)'},0).from('.hero-kicker,.hero-bottom',{opacity:0,y:12,stagger:.12},.16);
    ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onUpdate:s=>{heroP=s.progress;hs?.set(heroP);}});
    ScrollTrigger.create({trigger:film,start:'top top',end:'bottom 88%',onUpdate:s=>{filmP=s.progress;gsap.set(meter,{scaleX:filmP});tick.textContent=String(Math.round(1+filmP*191)).padStart(3,'0');seek();}});
