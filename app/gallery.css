@@ -163,3 +163,18 @@ h2 em{color:var(--copper);font-size:.88em}
 .cut-progress{height:1px;background:#fbdab45c}
 .cut-progress i{display:block;height:100%;background:#ffd5a8;transform:scaleX(0);transform-origin:left}
 @media(prefers-reduced-motion:reduce){.cut-readout{display:none}}
+
+/* Grid and borderless pass: margin rails below the opening, not more boxes. */
+.design-frame{position:relative;container-type:inline-size;--grid-line:#a98e7740;border-top:1px solid var(--grid-line)}
+.design-frame>section{position:relative}
+.design-frame>section:not(:first-child)::before{content:"";position:absolute;inset:0 auto auto 50%;inline-size:100cqw;height:1px;background:var(--grid-line);transform:translateX(-50%);pointer-events:none}
+.design-frame>section:is(.film,.materials,.closing)::before{left:0;transform:none}
+@media(min-width:771px){
+ .design-frame::before,.design-frame::after{content:"";position:absolute;inset-block:0;width:1px;background:var(--grid-line);pointer-events:none;z-index:2}
+ .design-frame::before{left:max(calc(var(--edge) - 15px),calc(50% - 770px))}
+ .design-frame::after{right:max(calc(var(--edge) - 15px),calc(50% - 770px))}
+}
+.mini-card,.part,.material-card,.spec{border:0}
+.mini-card{background:#eae1d4}.part{background:#eae1d4}.spec{background:#eae1d4}
+.material-card{background:#fcf7ef}
+.cut-fallback svg{width:min(96%,980px);max-height:94%;height:auto;overflow:visible}

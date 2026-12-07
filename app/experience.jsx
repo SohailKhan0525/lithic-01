@@ -74,7 +74,7 @@ export default function Experience(){
       frame=Math.round(reel.p*maxFrame);gsap.set(meter,{scaleX:reel.p});seek();
     },scrollTrigger:{trigger:film,start:()=> 'top '+q('header').offsetHeight+'px',end:'bottom 79%',scrub:.31,invalidateOnRefresh:true}});
     const explode={trigger:'.cut-art',start:'top 82%',end:'bottom 34%',scrub:.45};
-    gsap.fromTo('.cut-fallback i',{x:i=>(1.5-i)*31,scaleX:.76},{x:i=>(i-1.5)*28,scaleX:1,ease:'none',scrollTrigger:explode});
+    gsap.fromTo('.cut-fallback [data-optic]',{x:i=>(i-1.5)*35},{x:i=>(1.5-i)*11,ease:'none',scrollTrigger:explode});
     const cutStep=q('#cut-step');
     const cutMeter=gsap.quickSetter('.cut-progress i','scaleX');
     ScrollTrigger.create({...explode,onUpdate:self=>{

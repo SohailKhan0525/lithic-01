@@ -1,4 +1,5 @@
 import Experience from './experience';
+import LensPlate from './lens-plate';
 import {Action,Header} from './optics-ui';
 const swatches=[
  ['metal','01','Anodized aluminium','Fine ridges help you find grip without looking away. A matte surface keeps reflections quiet.'],
@@ -33,6 +34,7 @@ export default function Page(){return <>
     </div>
     <div className="wrap hero-index"><span>Optical study 001</span><span><i aria-hidden="true"/> 50 mm / Manual focus</span><span>Concept, not a production lens</span></div>
    </section>
+   <div className="design-frame">
    <section className="wrap spaced intro" id="intent">
     <div className="intro-heading"><Angle>01 / The intent</Angle><h2 data-reveal>The lens makes<br/>the <em>first decision.</em></h2><p className="lead">Before light reaches the sensor, the lens has already shaped it. This study follows three steps in that journey.</p></div>
     <div className="intents">
@@ -52,7 +54,7 @@ export default function Page(){return <>
    </section>
    <section className="wrap spaced anatomy" id="anatomy">
     <div className="section-head"><div><Angle>03 / Under the barrel</Angle><h2 data-reveal>Four parts.<br/><em>One axis.</em></h2></div><p className="lead">The barrel sits on the outside. Inside, the iris and two optical groups shape the light. Scroll to separate them.</p></div>
-    <div className="cut-art panel" aria-hidden="true"><span className="cut-axis"/><div className="cut-fallback"><i/><i/><i/><i/></div><div id="cut-render"/><div className="cut-readout"><span>Assembly study</span><span className="cut-progress"><i/></span><span id="cut-step">Assembled</span></div></div>
+    <div className="cut-art panel" aria-hidden="true"><span className="cut-axis"/><div className="cut-fallback"><LensPlate/></div><div id="cut-render"/><div className="cut-readout"><span>Assembly study</span><span className="cut-progress"><i/></span><span id="cut-step">Assembled</span></div></div>
     <div className="part-grid">{parts.map(([n,part,description])=><article className="part panel" data-card key={n}><span>{n}</span><h3>{part}</h3><p>{description}</p></article>)}</div>
    </section>
    <section className="wrap spaced aperture" id="aperture">
@@ -72,6 +74,7 @@ export default function Page(){return <>
    <section className="closing band-dark" id="closing">
     <div className="wrap closing-panel panel"><div className="closing-glow" aria-hidden="true"/><Angle>07 / LITHIC 01</Angle><h2 data-reveal>Look <em>closer.</em></h2><p>A fictional lens. A real design study.</p><Action href="#film" variant="ghost">Return to the film</Action></div>
    </section>
+   </div>
  </main>
  <footer className="wrap footer"><a className="brand" href="#top"><i aria-hidden="true"/>LITHIC <sup>01</sup></a><span>Independent optical study</span><a href="#top">Back to top</a></footer>
  <Experience/>

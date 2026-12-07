@@ -29,3 +29,6 @@
 ## Gallery edition
 - Production build passed. Checked eight sections, no ASCII elements, rounded links and cards, the actual portrait asset, no horizontal page overflow at 1440, 768, 390 and 320 CSS px, and forward/reverse seeking through frame 240.
 - Verified keyboard activation of the film link, native horizontal scroll of the material cards, and the field-notes download. A separate desktop browser check exercised the shared nav pill, pointer-driven spotlight and finite border sweep. These checks used Chromium, not a physical phone.
+
+### Grid and optical plate pass
+With WebGL disabled deliberately, the original inline SVG cutaway rendered all four optics, moved as the page scrolled, and reported the exploded state. The outline-free card surfaces and same 240-frame two-way film were rechecked at 1440, 768, 390 and 320 CSS px without page overflow. No ASCII assets returned and the Gemini source was not regraded.
