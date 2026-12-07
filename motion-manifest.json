@@ -1,15 +1,43 @@
 {
   "route": "/",
-  "navigation": "Motion shared active pill and reading progress, native anchors",
+  "navigation": "Motion shared active pill; three native anchors; no progress indicator",
   "sections": [
-    {"id":"hero","family":"slow title mask, photograph parallax, finite perimeter light sweep"},
-    {"id":"intent","family":"three staggered vertical card reveals and a local pointer spotlight"},
-    {"id":"film","family":"reversible GSAP video seek across the full 240-frame Gemini clip"},
-    {"id":"anatomy","family":"scroll-driven exploded assembly with animated non-WebGL fallback"},
-    {"id":"aperture","family":"nine-blade SVG iris scrub"},
-    {"id":"materials","family":"horizontal card rail with entry stagger and scroll-linked light sweep"},
-    {"id":"notes","family":"specification card and row stagger"},
-    {"id":"closing","family":"moving light field and soft text reveal"}
+    {
+      "id": "hero",
+      "family": "slow title mask, photograph parallax, finite perimeter light sweep"
+    },
+    {
+      "id": "intent",
+      "family": "three staggered vertical card reveals and a local pointer spotlight"
+    },
+    {
+      "id": "film",
+      "family": "reversible GSAP video seek across the full 240-frame Gemini clip"
+    },
+    {
+      "id": "anatomy",
+      "family": "scroll-driven exploded assembly with animated non-WebGL fallback"
+    },
+    {
+      "id": "aperture",
+      "family": "nine-blade SVG iris scrub"
+    },
+    {
+      "id": "materials",
+      "family": "horizontal card rail with entry stagger and scroll-linked light sweep"
+    },
+    {
+      "id": "notes",
+      "family": "specification card and row stagger"
+    },
+    {
+      "id": "closing",
+      "family": "moving light field and soft text reveal"
+    }
   ],
-  "assets":{"film":"Sohail's approved Gemini source film, 1280x720/24fps, original mark preserved in the reel","poster":"Credited still from frame one","anatomy":"Original Three.js lens geometry with rounded CSS fallback"}
-}
+  "assets": {
+    "film": "Sohail's approved Gemini source film, 1280x720/24fps, original mark preserved in the reel",
+    "poster": "Credited still from frame one",
+    "anatomy": "Original Three.js lens geometry with rounded CSS fallback"
+  }
+}\n

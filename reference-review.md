@@ -1,0 +1,19 @@
+# LITHIC reference review
+
+This is a targeted design and navigation review, not a claim that each gallery's entire catalogue or every animation was tested. The live page uses independently authored components.
+
+| Reference | What I reviewed | What LITHIC uses, and what stays out |
+|---|---|---|
+| [Landbook’s Framer gallery](https://land-book.com/?platform%5B%5D=framer) | 20 signed-out desktop previews, three detail listings, and the public gate shown after those entries. | The size hierarchy of the lens image, simple pacing, and distinct horizontal and vertical card groups. No bypass of the [site limits](https://land-book.com/terms-of-service), downloads, or claims about live motion for all 20. |
+| [Landdding](https://landdding.com/) | The public gallery, [Airform One's hardware listing](https://landdding.com/l/airform-space-9146ebe1), and [the editorial report](https://landdding.com/state-of-landing-pages-2026). | One object-led opening, readable type, and a separate film action. The lens appears next to copy that says what it is. The whole Landdding gallery was not audited. |
+| [21st.dev](https://21st.dev/community/components/explore/navbar-animations) | Navbar collection and [Motion Navigation Menu](https://dev.21st.dev/%40unlumen/components/motion-navigation-menu) public example. | An original shared active pill identifies the current chapter. Native links, no megamenu, no account-gated source, and no navbar progress indicator. |
+| [Aceternity UI](https://ui.aceternity.com/components) | [Resizable Navbar](https://ui.aceternity.com/components/resizable-navbar) and [Card Spotlight](https://ui.aceternity.com/components/card-spotlight). | Calm, rounded navigation; a small pointer light on cards. The header stays the same height during a scroll instead of shrinking mid-interaction. |
+| [Magic UI](https://magicui.design/) | [Dock](https://magicui.design/docs/components/dock) and [Border Beam](https://magicui.design/docs/components/border-beam). | A grouped silhouette and one finite edge sweep on the photo. No magnifying nav targets, persistent beam, or progress line in the header. |
+| [MotionSites](https://motionsites.ai/) | Public gallery and [public scroll-motion lessons](https://motionsites.ai/academy), supplementing the earlier preview study. | Scroll changes the actual state of the film, cutaway and iris. No copied prompts, paid source, or exhaustive motion audit. |
+| [Raha](https://github.com/Rahuchpred/raha) | All five requested skill documents at commit b075448795f528294cb3906c06f87f89cd93f650; all five installed in the working copy. | Grid and Borderless inform alignment and distinct surface colors. SVG Vector and the non-character side of Glyph 3D inform the original optical cutaway. No ASCII renderer was added. Gaku Look was read but not applied because the Gemini file is not Apple Log and the grade needs a paid LUT. |
+| [Earlier product audit](audit-products.md) and [Awwwards audit](audit-awwwards.md) | Existing evidence for [Linear](https://linear.app/), [Stripe](https://stripe.com/), [Vercel](https://vercel.com/) and the rest of the previously delivered 30-reference pass. | Quiet spacing and separate actions; stronger motion only when it helps tell the optical story. Those audits label current renders, older captures, unverified motion, and source-only entries separately. |
+
+## Shipped header and reading order
+- Desktop and phone have the same three chapter links: Film, Cutaway, Field notes (Notes on small screens). A pill marks the current chapter, and keyboard activation works.
+- The navigation progress graphic and its scroll-percentage code are removed. The **film's** frame counter and seek track remain, because those identify the actual frame on screen.
+- The interface now uses cool stone and charcoal surfaces, with copper tied to the glass and the display type. Hero and chapter copy are shorter and more specific.

@@ -32,3 +32,7 @@
 
 ### Grid and optical plate pass
 With WebGL disabled deliberately, the original inline SVG cutaway rendered all four optics, moved as the page scrolled, and reported the exploded state. The outline-free card surfaces and same 240-frame two-way film were rechecked at 1440, 768, 390 and 320 CSS px without page overflow. No ASCII assets returned and the Gemini source was not regraded.
+
+### Header and copy revision
+- Production build and browser checks passed at 1440, 768, 390 and 320 CSS px. The header has three chapter anchors, no progress element, no overlap, and no viewport overflow. Keyboard activation of Film and navigation to Field notes set the correct current chapter.
+- Verified the rewritten hero and visible lens still; the untouched Gemini source still scrubs forward and backward to frame 240. Only the film scene retains a frame track.

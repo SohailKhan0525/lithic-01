@@ -1,35 +1,51 @@
 'use client';
-import {useEffect,useState} from 'react';
-import {motion,useScroll,useSpring,useReducedMotion} from 'motion/react';
+import {useEffect,useRef,useState} from 'react';
+import {motion,useReducedMotion} from 'motion/react';
+
 const ease=[.2,.75,.25,1];
-const chapters=[['film','The film'],['anatomy','Cutaway'],['notes','Notes']];
+const chapters=[{id:'film',label:'Film'},{id:'anatomy',label:'Cutaway'},{id:'notes',label:'Field notes',short:'Notes'}];
+
 export function Action({href,children,variant='',download}){
  const reduce=useReducedMotion();
  return <motion.a href={href} download={download} className={'action '+variant} whileHover={reduce?undefined:{y:-2}} whileTap={reduce?undefined:{scale:.976}} transition={{duration:.22,ease}}>{children}<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d={download?'M8 2v10m-4-4 4 4 4-4':'M4 12l8-8M5 4h7v7'} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg></motion.a>;
 }
-// Shared-pill navigation, independently implemented after reviewing 21st's Motion Navigation Menu.
+
 export function Header(){
- const {scrollYProgress}=useScroll();const progress=useSpring(scrollYProgress,{stiffness:112,damping:33});
- const reduce=useReducedMotion(),[chapter,setChapter]=useState(''),[intent,setIntent]=useState('');
+ const mast=useRef(null);
+ const reduce=useReducedMotion();
+ const [chapter,setChapter]=useState('');
+ const [hovered,setHovered]=useState('');
  useEffect(()=>{
-   let observer;
-   const configure=()=>{
-    observer?.disconnect();
-    const h=window.innerHeight;
-    observer=new IntersectionObserver(entries=>{
-      const current=entries.find(e=>e.isIntersecting);
-      if(current){const id=current.target.id;setChapter(chapters.some(([key])=>id===key)?id:'');}
-    },{rootMargin:'-'+Math.round(h*.31)+'px 0px -'+Math.round(h*.58)+'px 0px'});
-    document.querySelectorAll('main section').forEach(el=>observer.observe(el));
-   };
-   configure();window.addEventListener('resize',configure);
-   return ()=>{observer?.disconnect();window.removeEventListener('resize',configure);};
+  const sections=chapters.map(({id})=>[id,document.getElementById(id)]);
+  let pending=0;
+  const update=()=>{
+   pending=0;
+   const readingEdge=(mast.current?.offsetHeight??60)+Math.min(140,window.innerHeight*.18);
+   let current='';
+   for(const [id,el] of sections)if(el&&el.getBoundingClientRect().top<=readingEdge)current=id;
+   setChapter(current);
+  };
+  const enqueue=()=>{if(!pending)pending=requestAnimationFrame(update);};
+  window.addEventListener('scroll',enqueue,{passive:true});
+  window.addEventListener('resize',enqueue);
+  update();
+  return ()=>{
+   cancelAnimationFrame(pending);
+   window.removeEventListener('scroll',enqueue);
+   window.removeEventListener('resize',enqueue);
+  };
  },[]);
- return <header className="mast"><div className="wrap mast-row"><a className="brand" href="#top" aria-label="LITHIC 01, go to top"><i aria-hidden="true"/>LITHIC <sup>01</sup></a>
-   <nav aria-label="Sections" onMouseLeave={()=>setIntent('')} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setIntent('');}}>
-    {chapters.map(([id,label])=><a key={id} href={'#'+id} aria-current={id===chapter?'location':undefined} onMouseEnter={()=>setIntent(id)} onFocus={()=>setIntent(id)}><span>{label}</span>{(intent||chapter)===id&&<motion.i className="nav-pill" aria-hidden="true" layoutId="lithic-nav-pill" transition={reduce?{duration:0}:{type:'spring',stiffness:285,damping:31}}/>}</a>)}
+ return <header className="mast" ref={mast}>
+  <div className="wrap mast-row">
+   <a className="brand mast-brand" href="#top" aria-label="LITHIC 01, go to top"><i aria-hidden="true"/>LITHIC <sup>01</sup></a>
+   <nav aria-label="Chapters" className="mast-tray" onPointerLeave={()=>setHovered('')}>
+    {chapters.map(({id,label,short})=><a key={id} href={'#'+id} aria-label={label} aria-current={id===chapter?'location':undefined}
+     onPointerEnter={e=>{if(e.pointerType==='mouse')setHovered(id);}} onClick={()=>{setChapter(id);setHovered('');}}>
+      <span className={short?'nav-long':undefined}>{label}</span>{short&&<span className="nav-short" aria-hidden="true">{short}</span>}
+      {(hovered||chapter)===id&&<motion.i className="nav-pill" aria-hidden="true" layoutId="lithic-nav-pill" transition={reduce?{duration:0}:{type:'spring',stiffness:275,damping:29}}/>}
+    </a>)}
    </nav>
-   <a className="mast-label" href="#intent">Optical study <svg aria-hidden="true" viewBox="0 0 16 16" width="10" height="10"><path d="M4 4l8 8M5 12h7V5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none"/></svg></a></div>
-   <motion.span className="reading-line" aria-hidden="true" style={{scaleX:reduce?scrollYProgress:progress}}/>
+   <a className="mast-label" href="#film">Watch the film <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg></a>
+  </div>
  </header>;
 }
