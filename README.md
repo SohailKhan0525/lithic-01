@@ -24,3 +24,6 @@ The Studio edition uses its own warm-paper editorial layout, source-credited fil
 
 ### ASCII edition
 The artwork is rendered with printable ASCII characters. The first Gemini frame is provided as a no-JavaScript text plate (`node scripts/ascii-poster.mjs`, needs ffmpeg). In the reel, GSAP selects a frame of the same approved ten-second source clip. The renderer samples it on an 80 × 24 grid and displays the resulting characters only; it does not show the source video itself. The light path, cutaway, iris and texture plates are original character graphics. Motion still drives chapter strokes and sticky navigation.
+
+### Read-only ASCII edition
+The landing page now reads like an optical terminal printout. The masthead, headings, copy, labels, diagrams, film and footer are built from printable ASCII. Headings have real accessible names. There are no links, buttons, forms, or video controls on the page. Ordinary scrolling is the only input. The Gemini clip remains the source for the live character reel; the cutaway, iris and light path change character by character.

@@ -4,7 +4,7 @@
     {
       "id": "hero",
       "selector": ".hero",
-      "family": "ASCII portrait parallax and title mask",
+      "family": "ASCII boot sequence, frame reveal and parallax",
       "motion": "finite signal and CTA gestures"
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": "materials",
       "selector": "#materials",
-      "family": "ASCII texture and scroll light sweep",
+      "family": "character-by-character surface plate reveal",
       "motion": "once-in-view chapter stroke"
     },
     {
@@ -44,9 +44,9 @@
       "motion": "once-in-view chapter stroke"
     },
     {
-      "id": "closing",
+      "id": "sheet",
       "selector": "#sheet",
-      "family": "ASCII iris motif and typography",
+      "family": "ASCII iris closing state",
       "motion": "once-in-view chapter stroke"
     }
   ],
@@ -56,7 +56,7 @@
     "anatomy": "Original procedural ASCII plates; no WebGL dependency on this route"
   },
   "navigation": {
-    "gsap": "scene timelines",
-    "motion": "spring scroll progress, chapter marker, gestures"
+    "motion": "ASCII progress and chapter rules only; no controls",
+    "interaction": "native scrolling"
   }
 }

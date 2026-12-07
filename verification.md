@@ -20,3 +20,8 @@
 - Production build passed. Chromium tests at 1440, 390 and 320 CSS px confirmed no horizontal overflow, an 80 × 24 printable ASCII hero plate, eight sections, no rendered raster image or canvas in the main content, and a working back-to-top link.
 - Tests checked the artwork text itself changed while going forward, backward and to the end of the same Gemini clip. The final ASCII frame reached 240 at all three widths.
 - Scrolled through the light path, anatomy and iris and verified their character grids changed at each sample. These checks did not use a physical phone.
+
+## Read-only ASCII edition
+- Production build passed and browser checks passed at 1440, 768, 390 and 320 CSS px. Each page presented eight sections, eight actual character-art titles, and no horizontal overflow. Every visible text character was printable ASCII or layout whitespace.
+- Confirmed zero buttons, links, forms, custom focus targets or video controls. No visible image, SVG or canvas is used in the main content.
+- Confirmed the glyphs in the Gemini reel changed in both scroll directions and all widths reached the final frame, 240. The hero resolved from partial to full ASCII; focal rays, cutaway and iris changed their actual text with scroll.

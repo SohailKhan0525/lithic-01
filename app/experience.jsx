@@ -45,13 +45,22 @@ export default function Experience(){
   loaded();
   const ctx=gsap.context(()=>{
    if(reduced)return;
-   gsap.timeline({defaults:{duration:.85,ease:'power3.out'}})
-    .from('.hero h1',{yPercent:10,clipPath:'inset(0 0 70% 0)'},0)
-    .from('.hero-kicker,.hero-bottom',{opacity:0,y:9,stagger:.12},.14)
-    .from('.hero-still pre',{clipPath:'inset(48% 0 48% 0)',opacity:.3},.22);
-   gsap.to('.hero-still pre',{yPercent:5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top 66px',end:'bottom top',scrub:.35}});
-   gsap.to('.hero-reticle',{yPercent:42,rotate:13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top 66px',end:'bottom top',scrub:.35}});
-   gsap.to('.hero-grid',{yPercent:11,ease:'none',scrollTrigger:{trigger:'.hero',start:'top 66px',end:'bottom top',scrub:.28}});
+   function reveal(node,progress){
+     const source=node.dataset.source??node.textContent;
+     node.dataset.source=source;
+     const edge=Math.round(progress*100);
+     node.textContent=Array.from(source,(char,i)=>{
+       if(char===' '||char==='\n')return char;
+       const threshold=(Math.imul(i+17,2654435761)>>>0)%100;
+       return edge>threshold?char:(edge+12>threshold?'.':' ');
+     }).join('');
+     node.dataset.reveal=String(edge);
+   }
+   const hero=q('#ascii-hero'),title=q('h1 [data-type-plate]');
+   const boot={p:0};hero.dataset.source=hero.textContent;title.dataset.source=title.textContent;
+   reveal(hero,0);reveal(title,0);
+   gsap.to(boot,{p:1,duration:1.11,ease:'power2.out',onUpdate:()=>{reveal(hero,boot.p);reveal(title,Math.min(1,boot.p*1.26));}});
+   gsap.to('.hero .art-surface pre',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top 62px',end:'bottom top',scrub:.3}});
    const characterPlate=(selector,fn,trigger,start,end)=>{
     const state={p:0};let previous=-1;
     const target=q(selector);
@@ -60,24 +69,20 @@ export default function Experience(){
       if(step!==previous){target.textContent=fn(step/40);target.dataset.step=String(step);previous=step;}
     },scrollTrigger:{trigger,start,end,scrub:.28}});
    };
-   characterPlate('#ascii-light',lightPlate,'.intent-diagram','top 92%','bottom 49%');
-   characterPlate('#ascii-cut',anatomyPlate,'#anatomy','top 76%','bottom 46%');
-   characterPlate('#ascii-iris',irisPlate,'#aperture','top 81%','bottom 46%');
+   characterPlate('#ascii-light',lightPlate,'#intent','top 89%','bottom 49%');
+   characterPlate('#ascii-cut',anatomyPlate,'#anatomy','top 78%','bottom 46%');
+   characterPlate('#ascii-iris',irisPlate,'#aperture','top 82%','bottom 40%');
+   characterPlate('#ascii-end',p=>irisPlate(.5+.5*p),'#sheet','top 88%','bottom bottom');
    const reel={p:0};
    gsap.timeline({scrollTrigger:{trigger:film,start:()=> 'top '+q('header').offsetHeight+'px',end:'bottom 84%',scrub:.18,invalidateOnRefresh:true}})
     .to(reel,{p:1,duration:1,ease:'none',onUpdate:()=>{
       frame=Math.round(reel.p*(frames-1));gsap.set(meter,{scaleX:reel.p});seek();
-    }},0).to('.film-title',{yPercent:-3,duration:1,ease:'none'},0);
-   const textures=gsap.timeline({scrollTrigger:{trigger:'.swatches',start:'top 89%',end:'bottom 43%',scrub:.32}});
-   textures.to('.swatch',{'--sweep':'110%',stagger:.14,ease:'none'},0)
-     .from('.swatch .ascii-diagram',{y:10,opacity:.5,stagger:.12},0)
-     .from('.swatch-copy',{y:11,opacity:.6,stagger:.12,duration:.4},.19);
-   gsap.from('.parts li',{x:-13,opacity:.35,stagger:.092,scrollTrigger:{trigger:'.parts',start:'top 90%'}});
-   gsap.from('.note-row',{x:-14,opacity:.15,stagger:.095,scrollTrigger:{trigger:'.notes dl',start:'top 86%'}});
-   gsap.from('.ascii-note',{clipPath:'inset(0 100% 0 0)',duration:.75,scrollTrigger:{trigger:'.notes dl',start:'top 90%'}});
-   gsap.to('.closing-reticle',{rotate:12,scale:1.08,ease:'none',scrollTrigger:{trigger:'.closing',start:'top bottom',end:'bottom bottom',scrub:.35}});
-   gsap.from('.closing-note',{y:14,opacity:.2,scrollTrigger:{trigger:'.closing-note',start:'top 92%'}});
-   gsap.utils.toArray('[data-enter]').forEach(el=>gsap.from(el,{y:26,opacity:.36,clipPath:'inset(0 0 47% 0)',duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 97%'}}));
+    }},0);
+   gsap.utils.toArray('h2 [data-type-plate], .texture .ascii-art').forEach(node=>{
+    const state={p:0};node.dataset.source=node.textContent;
+    gsap.to(state,{p:1,duration:.75,ease:'power2.out',onStart:()=>reveal(node,0),onUpdate:()=>reveal(node,state.p),scrollTrigger:{trigger:node,start:'top 89%',once:true}});
+   });
+   gsap.from('.note-row',{x:-9,opacity:.2,stagger:.095,scrollTrigger:{trigger:'.spec-grid',start:'top 88%'}});
   },root);
   return ()=>{
    cancelled=true;ctx.revert();

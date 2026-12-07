@@ -28,3 +28,6 @@ An optical design editorial, not an ecommerce mock. Visitors should identify a l
 
 ## ASCII edition
 Keep the paper/ink editorial layout and actual Gemini reel, replacing each visual scene with readable character artwork. Use an 80 × 24 character-grid portrait/reel, plus animated procedural ASCII light rays, exploded rings and iris blades. Pair each texture plate with the material it represents; use tiny terminal-style marks in nav, captions, field notes and footer. Keep long copy as semantic type, and keep the image of the lens out of the illustration controls. GSAP updates scene geometry and seeks frames; Motion owns chapter indices and gestures. Render static character plates before hydration so a missed frame or missing JS does not expose raster imagery.
+
+## Read-only ASCII edition
+A text-only optical terminal, not an editorial page with a character-art inset. Every visible string uses printable ASCII, chapter titles are authored five-line ASCII lettering, and the chapter marks, captions and readouts are text. Keep accessible heading names and semantic optical notes. No navigation, links, buttons, or playback controls. GSAP resolves the hero and section glyphs, scrubs the existing Gemini reel, separates the character cutaway and closes the iris. Motion animates the decorative ASCII rules only. Normal scroll reaches all eight sections.
