@@ -7,32 +7,40 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Experience(){
  useEffect(()=>{
   const q=s=>document.querySelector(s);
-  const video=q('#film-video'),tick=q('#film-tick'),meter=q('#film-meter'),film=q('#film');
+  const canvas=q('#film-frames'),tick=q('#film-tick'),meter=q('#film-meter'),film=q('#film');
+  const ctx=canvas.getContext('2d');
   const media=gsap.matchMedia();
   const hoverCleanups=[];
-  let frame=0,last=-1,callback=null,cut=null,cutProgress=.36,dead=false;
-  const maxFrame=239,fps=24;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduced)cutProgress=0;
-  function stamp(t){
-    const next=Math.min(maxFrame,Math.max(0,Math.round(t*fps)));
-    if(next!==last){last=next;tick.textContent=String(next+1).padStart(3,'0');}
+  let cut=null,cutProgress=reduced ? .36 : 0,dead=false;
+  let atlas=null,loaded=false,progress=0,lastTile=-1;
+  function renderFrame(){
+    if(!loaded||dead)return;
+    const tile=Math.round(progress*80);
+    if(tile!==lastTile){
+      ctx.drawImage(atlas,(tile%9)*480,Math.floor(tile/9)*270,480,270,0,0,480,270);
+      const frame=tile===80?239:tile*3;
+      tick.textContent=String(frame+1).padStart(3,'0');
+      lastTile=tile;
+    }
+    meter.style.transform='scaleX('+progress+')';
+    canvas.parentElement.dataset.mode='frames';
   }
-  function seek(){
-    if(reduced||!Number.isFinite(video.duration)||video.seeking)return;
-    const target=(frame+.5)/fps;
-    if(Math.abs(video.currentTime-target)>.017)video.currentTime=target;
+  function loadAtlas(){
+    if(atlas||!ctx)return;
+    atlas=new Image();
+    atlas.onload=()=>{loaded=true;renderFrame();};
+    atlas.src='/lithic-scroll-frames.webp';
   }
-  function loaded(){if(video.readyState>=2)stamp(Math.floor(video.currentTime*fps)/fps);seek();}
-  function settled(){if(!video.requestVideoFrameCallback)stamp(Math.floor(video.currentTime*fps)/fps);seek();}
-  function presented(_,metadata){
-    if(dead)return;stamp(metadata.mediaTime);callback=video.requestVideoFrameCallback(presented);
-  }
-  if(video.requestVideoFrameCallback)callback=video.requestVideoFrameCallback(presented);
-  video.addEventListener('loadeddata',loaded);
-  video.addEventListener('loadedmetadata',loaded);
-  video.addEventListener('seeked',settled);
-  loaded();
+  // Native page scroll controls decoded stills; there is no autoplay or video seeking.
+  const reel=ScrollTrigger.create({
+    trigger:film,start:()=> 'top '+q('header').offsetHeight+'px',end:'bottom 79%',
+    invalidateOnRefresh:true,
+    onUpdate:self=>{progress=self.progress;loadAtlas();renderFrame();}
+  });
+  progress=reel.progress;
+  const proximity=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadAtlas();proximity.disconnect();}},{rootMargin:'600px'});
+  proximity.observe(film);
   import('./lens').then(({makeLens})=>{
    if(dead)return;
    cut=makeLens(q('#cut-render'),true);
@@ -69,10 +77,6 @@ export default function Experience(){
     revealCards('.part-grid [data-card]',{y:22});
     revealCards('.material-rail [data-card]',{x:23});
     revealCards('.notes .spec',{y:22});
-    const reel={p:0};
-    gsap.to(reel,{p:1,ease:'none',onUpdate:()=>{
-      frame=Math.round(reel.p*maxFrame);gsap.set(meter,{scaleX:reel.p});seek();
-    },scrollTrigger:{trigger:film,start:()=> 'top '+q('header').offsetHeight+'px',end:'bottom 79%',scrub:.31,invalidateOnRefresh:true}});
     const explode={trigger:'.cut-art',start:'top 82%',end:'bottom 34%',scrub:.45};
     gsap.fromTo('.cut-fallback [data-optic]',{x:i=>(i-1.5)*35},{x:i=>(1.5-i)*11,ease:'none',scrollTrigger:explode});
     const cutStep=q('#cut-step');
@@ -89,10 +93,8 @@ export default function Experience(){
   });
   return ()=>{
     dead=true;media.revert();cut?.dispose();hoverCleanups.forEach(fn=>fn());
-    if(callback!==null)video.cancelVideoFrameCallback(callback);
-    video.removeEventListener('loadeddata',loaded);
-    video.removeEventListener('loadedmetadata',loaded);
-    video.removeEventListener('seeked',settled);
+    reel.kill();proximity.disconnect();
+    if(atlas)atlas.onload=null;
   };
  },[]);
  return null;

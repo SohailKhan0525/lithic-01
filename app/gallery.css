@@ -136,7 +136,7 @@ h2 em{color:var(--copper);font-size:.88em}
  .footer{font-size:10px;min-height:70px}.footer>span{display:none}
 }
 @media(max-width:355px){.hero-grid{padding:15px}.action{padding:8px 9px;font-size:10px}.hero h1{font-size:60px}.hero-media{aspect-ratio:1.27}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film{min-height:0}.film-sticky{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .action svg{flex:none}.mast-label svg{vertical-align:middle;margin-left:3px}
 @media(min-width:771px){.hero h1{line-height:.795}}
@@ -251,3 +251,19 @@ h2{line-height:.92;letter-spacing:-.076em}
  .mast-brand i::before{top:5px}.mast-brand i::after{top:8px}
  .mast .nav-short{display:inline}.mast .nav-long{display:none}
 }
+
+/* Neutral, upright editorial type; surface accents do not recolor copy. */
+body{--copy-ink:#000}
+body :where(header,main,footer),body :where(header,main,footer) *{color:var(--copy-ink)!important;font-style:normal!important}
+.band-dark,.hero-media .image-credit,.cut-readout,.iris-panel,.action.ink,.hero .action:not(.ghost),.mast .mast-label{--copy-ink:#fff}
+body .action:not(.ghost):not(.ink){--copy-ink:#000}
+body .hero .action:not(.ghost){--copy-ink:#fff}
+.headline-line{font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+.hero h1 .headline-line{font-size:.88em}
+@media(max-width:770px){.hero h1 .headline-line{margin-left:.10em}}
+@media(max-width:600px){.hero h1 .headline-line{margin-left:0}}
+.film-screen img,.film-screen canvas{width:100%;height:100%;object-fit:contain}
+.film-screen img{display:block}
+.film-screen canvas,.film-screen[data-mode="frames"] img{display:none}
+.film-screen[data-mode="frames"] canvas{display:block}
+.film-lead a{text-decoration:underline;text-underline-offset:.2em}
