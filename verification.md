@@ -15,3 +15,8 @@
 - Next.js production build succeeded locally. Desktop and narrow layouts were tested in Chromium at 1440, 390, and 320 CSS px. All eight chapters were present and no horizontal overflow was found.
 - Confirmed the Gemini poster loaded, the Motion-powered navigation progress varied, the film went forward and backward with scrolling, the final displayed frame reached 240, and the footer link returned to the top.
 - The browser executed the authored Three.js cutaway on a software renderer; this was not a physical-device test.
+
+## ASCII edition
+- Production build passed. Chromium tests at 1440, 390 and 320 CSS px confirmed no horizontal overflow, an 80 × 24 printable ASCII hero plate, eight sections, no rendered raster image or canvas in the main content, and a working back-to-top link.
+- Tests checked the artwork text itself changed while going forward, backward and to the end of the same Gemini clip. The final ASCII frame reached 240 at all three widths.
+- Scrolled through the light path, anatomy and iris and verified their character grids changed at each sample. These checks did not use a physical phone.

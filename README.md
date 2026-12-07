@@ -21,3 +21,6 @@ The deployed edit uses Sohail's generated Gemini clip, re-encoded for silent web
 [20 product sites](audit-products.md) · [10 Awwwards-recognized experiences](audit-awwwards.md)
 
 The Studio edition uses its own warm-paper editorial layout, source-credited film still and scrubbable video, an original simplified optical diagram, and a separate 3D cutaway. Audits distinguish live interactions from page structure and case-study evidence. No reference site's assets were reused.
+
+### ASCII edition
+The artwork is rendered with printable ASCII characters. The first Gemini frame is provided as a no-JavaScript text plate (`node scripts/ascii-poster.mjs`, needs ffmpeg). In the reel, GSAP selects a frame of the same approved ten-second source clip. The renderer samples it on an 80 × 24 grid and displays the resulting characters only; it does not show the source video itself. The light path, cutaway, iris and texture plates are original character graphics. Motion still drives chapter strokes and sticky navigation.

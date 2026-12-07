@@ -4,56 +4,56 @@
     {
       "id": "hero",
       "selector": ".hero",
-      "family": "GSAP title mask and layered poster/reticle parallax",
+      "family": "ASCII portrait parallax and title mask",
       "motion": "finite signal and CTA gestures"
     },
     {
       "id": "intent",
       "selector": "#intent",
-      "family": "GSAP scrubbed SVG light-path draw and focal-point arrival",
+      "family": "ASCII ray convergence",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "film",
       "selector": "#film",
-      "family": "reversible GSAP ScrollTrigger video seek",
+      "family": "reversible Gemini frame to ASCII reel",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "anatomy",
       "selector": "#anatomy",
-      "family": "scroll-linked exploded assembly",
+      "family": "procedural ASCII contours separated by scroll",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "aperture",
       "selector": "#aperture",
-      "family": "nine-blade SVG rotation",
+      "family": "ASCII blade geometry",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "materials",
       "selector": "#materials",
-      "family": "GSAP scroll-linked light sweep and label stagger",
+      "family": "ASCII texture and scroll light sweep",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "notes",
       "selector": "#notes",
-      "family": "staggered ruled rows",
+      "family": "ASCII label reveal and staggered rows",
       "motion": "once-in-view chapter stroke"
     },
     {
       "id": "closing",
       "selector": "#sheet",
-      "family": "GSAP typography mask, light drift and closing note",
+      "family": "ASCII iris motif and typography",
       "motion": "once-in-view chapter stroke"
     }
   ],
   "assets": {
-    "film": "Sohail’s Gemini-generated 1280×720 landscape orbit; 240 silent frames at 24 fps, watermark preserved.",
-    "hero": "Original reticle and Sohail’s Gemini film still",
-    "anatomy": "Three.js geometry with GLSL coating and authored fallback"
+    "film": "Sohail’s Gemini 720p source clip; 240 frames drawn as printable ASCII on an 80 by 24 grid.",
+    "hero": "Static ASCII portrait from frame 1 of the Gemini reel",
+    "anatomy": "Original procedural ASCII plates; no WebGL dependency on this route"
   },
   "navigation": {
     "gsap": "scene timelines",
