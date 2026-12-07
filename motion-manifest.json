@@ -4,15 +4,11 @@
   "sections": [
     {
       "id": "hero",
-      "family": "slow title mask, photograph parallax, finite perimeter light sweep"
+      "family": "Live Three.js model, GSAP scroll rotation and fine-pointer response, finite perimeter sweep"
     },
     {
       "id": "intent",
       "family": "three staggered vertical card reveals and a local pointer spotlight"
-    },
-    {
-      "id": "film",
-      "family": "reversible GSAP video seek across the full 240-frame Gemini clip"
     },
     {
       "id": "anatomy",
@@ -36,8 +32,7 @@
     }
   ],
   "assets": {
-    "film": "Sohail's approved Gemini source film, 1280x720/24fps, original mark preserved in the reel",
-    "poster": "Credited still from frame one",
+    "hero": "Original Three.js geometry and inline SVG fallback; no source media",
     "anatomy": "Original Three.js lens geometry with rounded CSS fallback"
   }
-}\n
+}

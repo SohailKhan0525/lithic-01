@@ -13,7 +13,7 @@ export function makeLens(el,cut=false){
  const bright=new T.MeshStandardMaterial({color:'#8a8175',metalness:.72,roughness:.29});
  const dark=new T.MeshStandardMaterial({color:'#10100f',metalness:.45,roughness:.56});
  const orange=new T.MeshStandardMaterial({color:'#f66438',emissive:'#671908',emissiveIntensity:.35,roughness:.4});
- const glass=new T.ShaderMaterial({vertexShader:`
+ const glass=new T.ShaderMaterial({side:T.DoubleSide,vertexShader:`
  varying vec3 nv; varying vec3 eye; varying vec3 p;
  void main(){vec4 q=modelViewMatrix*vec4(position,1.0);p=position; nv=normalize(normalMatrix*normal);eye=normalize(-q.xyz);gl_Position=projectionMatrix*q;}`,
  fragmentShader:`
@@ -41,17 +41,17 @@ export function makeLens(el,cut=false){
  optic(groups[3],.755,.095,.18);
  const ambient=new T.HemisphereLight('#fce6ce','#594b53',2.25);scene.add(ambient);
  for(const [c,k,x,y,z] of [['#ffe4cf',5.1,3,6,4],['#a6b1e6',2.7,-4,2,3],['#f37c51',3.1,1,-4,2],['#fff9f1',4,-2,2,-5]]){const l=new T.DirectionalLight(c,k);l.position.set(x,y,z);scene.add(l);}
- let progress=0,alive=true;
+ let progress=0,aimX=0,aimY=0,alive=true;
  function paint(){if(!alive)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const a=w/h;
   const rSize=renderer.getSize(new T.Vector2());if(rSize.x!==w||rSize.y!==h){camera.aspect=a;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
   const scale=cut?1.03:1.13;holder.scale.setScalar(scale);
   const phone=a<1.1;
-  camera.position.set(2.5,cut?2.1:1.8,cut?(phone?8.35:7.1):(phone?8.3:6.8));camera.lookAt(0,0,0);
-  holder.rotation.set(cut?-.04:-.10,cut?-.16-.27*progress:-.36+.29*progress,cut?.25:.38-.16*progress);
-  holder.position.y=cut?0:(phone?-.20:-.32);
+  camera.position.set(cut?2.5:3.8,cut?2.1:2.4,cut?(phone?8.35:7.1):(phone?8:6.95));camera.lookAt(0,0,0);
+  holder.rotation.set(cut?-.04:-.09+aimY*.13,cut?-.16-.27*progress:-.48+.94*progress+aimX*.24,cut?.25:.26-.20*progress);
+  holder.position.y=cut?0:(phone?-.09:-.17);
   groups.forEach((g,i)=>{g.position.y=base[i]+(cut?(i-1.5)*(.14+.82*progress):0)});
   renderer.render(scene,camera);
  }
  const ro=new ResizeObserver(paint);ro.observe(el);paint();
- return {set(p){progress=p;paint();},dispose(){alive=false;ro.disconnect();const gg=new Set(),mm=new Set();scene.traverse(o=>{if(o.geometry)gg.add(o.geometry);if(o.material)mm.add(o.material)});gg.forEach(g=>g.dispose());mm.forEach(m=>m.dispose());renderer.dispose();renderer.domElement.remove();}};
+ return {set(p,x=0,y=0){progress=p;aimX=x;aimY=y;paint();},dispose(){alive=false;ro.disconnect();const gg=new Set(),mm=new Set();scene.traverse(o=>{if(o.geometry)gg.add(o.geometry);if(o.material)mm.add(o.material)});gg.forEach(g=>g.dispose());mm.forEach(m=>m.dispose());renderer.dispose();renderer.domElement.remove();}};
 }

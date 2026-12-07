@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {motion,useReducedMotion} from 'motion/react';
 
 const ease=[.2,.75,.25,1];
-const chapters=[{id:'film',label:'Film'},{id:'anatomy',label:'Cutaway'},{id:'notes',label:'Field notes',short:'Notes'}];
+const chapters=[{id:'intent',label:'Light path',short:'Light'},{id:'anatomy',label:'Cutaway'},{id:'notes',label:'Field notes',short:'Notes'}];
 
 export function Action({href,children,variant='',download}){
  const reduce=useReducedMotion();
@@ -45,7 +45,7 @@ export function Header(){
       {(hovered||chapter)===id&&<motion.i className="nav-pill" aria-hidden="true" layoutId="lithic-nav-pill" transition={reduce?{duration:0}:{type:'spring',stiffness:275,damping:29}}/>}
     </a>)}
    </nav>
-   <a className="mast-label" href="#film">Watch the film <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg></a>
+   <a className="mast-label" href="#materials">Materials <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg></a>
   </div>
  </header>;
 }
