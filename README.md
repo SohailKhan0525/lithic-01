@@ -15,3 +15,9 @@ See [the design plan](design-plan.md) for section and motion intent.
 
 ### Gemini motion revision
 The deployed edit uses Sohail's generated Gemini clip, re-encoded for silent web playback and scroll seeking. The visible Gemini mark is preserved. The original procedural film and renderer remain in source as provenance, but are not used by the route. GSAP owns scene choreography and Motion for React owns navigation, chapter indicators and link feedback.
+
+### Studio edition reference audit
+
+[20 product sites](audit-products.md) · [10 Awwwards-recognized experiences](audit-awwwards.md)
+
+The Studio edition uses its own warm-paper editorial layout, source-credited film still and scrubbable video, an original simplified optical diagram, and a separate 3D cutaway. Audits distinguish live interactions from page structure and case-study evidence. No reference site's assets were reused.

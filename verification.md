@@ -10,3 +10,8 @@
 - The real Gemini clip displayed frames 042 → 190 → 077 → 240 during forward, reverse and end seeks. Actual presented frame updated the counter.
 - Eight sections rendered, film chapter stroke and sticky navbar progress updated, and footer back-to-top returned to the document start. No horizontal overflow at the tested widths.
 - Both WebGL canvases mounted in software-rendered Chromium. These checks did not use a physical phone or hardware GPU.
+
+## Studio edition checks
+- Next.js production build succeeded locally. Desktop and narrow layouts were tested in Chromium at 1440, 390, and 320 CSS px. All eight chapters were present and no horizontal overflow was found.
+- Confirmed the Gemini poster loaded, the Motion-powered navigation progress varied, the film went forward and backward with scrolling, the final displayed frame reached 240, and the footer link returned to the top.
+- The browser executed the authored Three.js cutaway on a software renderer; this was not a physical-device test.

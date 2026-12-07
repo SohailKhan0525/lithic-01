@@ -22,3 +22,6 @@ Use responsive sections without wheel interception, keyboard anchors, a no-WebGL
 - Field notes: GSAP stepped rows; Motion index stroke.
 - Takeaway: GSAP background drift and typography; Motion index stroke and download link gestures.
 - Footer: Motion spring on the back-to-top link.
+
+## Studio edition
+An optical design editorial, not an ecommerce mock. Visitors should identify a lens study and find the film within one screen. Pair a quiet warm-paper editorial rail with a dark source-credited image, a restrained orange index, and optical drafting marks. Keep the chapter labels, frame readout, and navigation in one tabular system. In the film, separate reading from looking: a side rail holds copy on desktop and switches to a stacked caption on phone. Give the reel the strongest motion; let type, assembly, and iris make the mechanics clear rather than competing for attention. Use the existing Gemini asset and original lens geometry; no third-party artwork or effects copied from the audit.

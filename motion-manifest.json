@@ -4,13 +4,13 @@
     {
       "id": "hero",
       "selector": ".hero",
-      "family": "type mask and WebGL orbit",
+      "family": "GSAP title mask and layered poster/reticle parallax",
       "motion": "finite signal and CTA gestures"
     },
     {
       "id": "intent",
       "selector": "#intent",
-      "family": "optical ring expansion",
+      "family": "GSAP scrubbed SVG light-path draw and focal-point arrival",
       "motion": "once-in-view chapter stroke"
     },
     {
@@ -52,7 +52,8 @@
   ],
   "assets": {
     "film": "Sohail’s Gemini-generated 1280×720 landscape orbit; 240 silent frames at 24 fps, watermark preserved.",
-    "hero": "Three.js geometry with GLSL coating and authored SVG fallback"
+    "hero": "Original reticle and Sohail’s Gemini film still",
+    "anatomy": "Three.js geometry with GLSL coating and authored fallback"
   },
   "navigation": {
     "gsap": "scene timelines",
