@@ -1,4 +1,4 @@
-import HeroPlate from './hero-plate';
+import LightPlate from './light-plate';
 import Experience from './experience';
 import LensPlate from './lens-plate';
 import {Action,Header} from './optics-ui';
@@ -21,23 +21,15 @@ export default function Page(){return <>
  <Header/>
  <main id="main">
    <section id="lens" className="hero wrap-dark" aria-labelledby="title">
-    <div className="hero-grid panel wrap"><div className="hero-beam" aria-hidden="true"/>
-     <div className="hero-copy">
-      <Angle>Lens concept / 50 mm</Angle>
-      <h1 id="title">A lens,<br/><span className="headline-line">laid bare.</span></h1>
-      <p>Turn a fictional manual lens through the light, then see how the glass and iris fit together.</p>
-      <div className="actions"><Action href="#intent">Follow the light</Action><Action href="#anatomy" variant="ghost">See inside</Action></div>
-     </div>
-     <figure className="hero-media" aria-label="Three-quarter view of the LITHIC 50 mm lens">
-       <div className="stage-grid" aria-hidden="true"/>
-       <span className="stage-cross stage-cross-tl" aria-hidden="true"/>
-       <span className="stage-cross stage-cross-br" aria-hidden="true"/>
-       <div className="hero-plate" aria-hidden="true"><HeroPlate/></div>
-       <div id="hero-render" aria-hidden="true"/>
-       <figcaption className="image-credit"><span>FIG. 01 / LITHIC</span><span>50 MM / STUDY</span></figcaption>
+    <div className="wrap hero-grid">
+     <div className="hero-copy"><Angle>LITHIC 01 / An optical study</Angle><h1 id="title">What a lens<br/><span className="headline-line">does to light.</span></h1></div>
+     <div className="hero-description"><p>Follow a bundle of rays through curved glass. Watch the aperture narrow and the light come to a single point.</p><div className="actions"><Action href="#intent">Follow the light</Action><Action href="#anatomy" variant="ghost">See inside</Action></div></div>
+     <figure className="hero-media optical-stage" aria-label="Animated diagram of rays bending through two glass elements toward a focal point">
+      <div className="optical-top" aria-hidden="true"><span>01 / OPTICAL BENCH</span><span><i/> LIVE RAY TRACE</span></div>
+      <LightPlate/>
+      <figcaption className="optical-legend"><span>INCIDENT LIGHT</span><span>GLASS &amp; APERTURE</span><span>FOCAL PLANE</span></figcaption>
      </figure>
     </div>
-    <div className="wrap hero-index"><span>01 / The prototype</span><span><i aria-hidden="true"/> Manual focus</span><span>Independent design study</span></div>
    </section>
    <div className="design-frame">
    <section className="wrap spaced intro" id="intent">
@@ -50,7 +42,7 @@ export default function Page(){return <>
    </section>
    <section className="wrap spaced anatomy" id="anatomy">
     <div className="section-head"><div><Angle>02 / Cutaway</Angle><h2 data-reveal>Four parts.<br/><span className="headline-line">One axis.</span></h2></div><p className="lead">Scroll to pull the focus ring, front element, iris, and rear group apart.</p></div>
-    <div className="cut-art panel" aria-hidden="true"><span className="cut-axis"/><div className="cut-fallback"><LensPlate/></div><div id="cut-render"/><div className="cut-readout"><span>Assembly study</span><span className="cut-progress"><i/></span><span id="cut-step">Assembled</span></div></div>
+    <div className="cut-art panel" aria-hidden="true"><span className="cut-axis"/><div className="cut-fallback"><LensPlate/></div><div className="cut-readout"><span>Assembly study</span><span className="cut-progress"><i/></span><span id="cut-step">Assembled</span></div></div>
     <div className="part-grid">{parts.map(([n,part,description])=><article className="part panel" data-card key={n}><span>{n}</span><h3>{part}</h3><p>{description}</p></article>)}</div>
    </section>
    <section className="wrap spaced aperture" id="aperture">

@@ -262,3 +262,42 @@ body .hero .action:not(.ghost){--copy-ink:#fff}
 #hero-render canvas{display:block;width:100%;height:100%}
 .hero-media .image-credit{z-index:5;font-size:clamp(9px,1vw,12px);letter-spacing:.12em}
 @media(max-width:600px){.hero-media{aspect-ratio:1.14}}
+
+/* Optical bench: no images, video or WebGL. */
+.mast{background:transparent;backdrop-filter:none;border:0;height:76px;pointer-events:none}
+.mast .mast-row{pointer-events:auto;position:relative;top:10px;min-height:58px;border:1px solid #ffffffe0;border-radius:24px;padding-inline:clamp(12px,1.65vw,25px);background:#ffffffa6;box-shadow:0 5px 19px #1a242b15,inset 0 1px 0 #ffffffe3;-webkit-backdrop-filter:blur(18px) saturate(142%);backdrop-filter:blur(18px) saturate(142%);transform-origin:top center;transition:background .5s ease,box-shadow .5s ease,backdrop-filter .6s ease,border-radius .5s ease,min-height .5s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.mast[data-scrolled=true] .mast-row{background:#f2f6f6c7;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:0 8px 35px #101e2924,inset 0 1px 0 #fff;min-height:52px;transform:scale(.975);border-radius:20px}
+.mast .mast-tray{background:#879ba825;box-shadow:inset 0 1px 0 #ffffff82}
+.mast .nav-pill{background:#ffffffe3;box-shadow:0 2px 8px #30445021}
+.hero{padding:clamp(27px,4.5vw,65px) 0 clamp(40px,5.8vw,84px);background:linear-gradient(175deg,#ebf0f1 0%,#f5f6f2 82%)}
+.hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:clamp(20px,2.65vw,39px);padding:0}
+.hero-copy{padding:0}
+.hero h1{line-height:.91;font-size:clamp(58px,7.6vw,121px);margin:.15em 0 0 -.05em;letter-spacing:-.09em}
+.hero h1 .headline-line{font-size:inherit;margin:0}
+.hero-description{padding-bottom:5px;max-width:380px;justify-self:end}
+.hero-description p{margin:0 0 17px}
+.hero-description .actions{display:flex;flex-wrap:wrap;margin:0}
+.hero .optical-stage{grid-column:1/-1;aspect-ratio:auto;height:clamp(305px,35vw,502px);border-radius:clamp(24px,3vw,42px);background:radial-gradient(ellipse at 60% 48%,#163b45 0%,#0c2430 41%,#091820 83%);border:1px solid #1e4650;box-shadow:0 21px 55px #1b394322;overflow:hidden;margin:0}
+.optical-stage::before,.optical-stage::after{content:none}
+.ray-plate{position:absolute;width:96%;height:100%;left:2%;top:0;overflow:visible}
+.optical-top,.optical-legend{--copy-ink:#fff;position:absolute;z-index:2;left:4%;right:4%;display:flex;justify-content:space-between;font:650 clamp(9px,1vw,12px)/1.2 'Space Grotesk Variable',sans-serif;letter-spacing:.105em}
+.optical-top{top:22px}
+.optical-top i{display:inline-block;height:6px;width:6px;border-radius:50%;background:#9effdd;box-shadow:0 0 12px #8bffde;margin:0 5px 2px 0}
+.optical-legend{bottom:22px}
+.ray-packet{stroke-dasharray:.12 .88;stroke-dashoffset:1;animation:ray-pass 4.4s linear infinite;animation-delay:var(--delay);animation-play-state:paused}
+.optical-stage[data-active=true] .ray-packet{animation-play-state:running}
+@keyframes ray-pass{to{stroke-dashoffset:0}}
+.cut-art,.iris-panel{background:radial-gradient(ellipse at 54% 53%,#21414b,#102630 60%,#0a1921 100%);border-color:#91c7d04d}
+.cut-art .cut-readout{background:#102a34b8;border-color:#b9eaf74f;backdrop-filter:blur(12px)}
+.cut-art .cut-fallback svg{height:90%;width:auto;max-width:94%}
+@media(max-width:760px){
+ .mast{height:64px}.mast .mast-row{min-height:48px;top:8px;border-radius:19px}.mast[data-scrolled=true] .mast-row{min-height:46px;border-radius:17px}
+ .hero-grid{grid-template-columns:1fr;gap:19px}
+ .hero h1{font-size:clamp(49px,10.5vw,76px);line-height:.94;letter-spacing:-.085em}
+ .hero h1 br{display:initial}.hero-description{justify-self:start;padding:0}
+ .hero-description p{margin-bottom:13px;max-width:36ch}
+ .hero .optical-stage{height:clamp(215px,59vw,320px);border-radius:23px}
+ .optical-top{top:14px}.optical-legend{bottom:14px}
+}
+@media(max-width:355px){.mast .mast-row{padding-inline:9px}.mast .mast-tray a{padding-inline:6px}.hero .optical-stage{height:208px}.optical-top,.optical-legend{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.mast .mast-row{transition:none}.ray-packet{animation:none;opacity:0}}

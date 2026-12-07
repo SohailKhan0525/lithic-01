@@ -1,10 +1,10 @@
 {
   "route": "/",
-  "navigation": "Motion shared active pill; three native anchors; no progress indicator",
+  "navigation": "Compacting glass mast, shared active pill, native anchors, no progress indicator",
   "sections": [
     {
       "id": "hero",
-      "family": "Live Three.js model, GSAP scroll rotation and fine-pointer response, finite perimeter sweep"
+      "family": "SVG rays, slow blur-in, moving light packets and scroll-driven aperture"
     },
     {
       "id": "intent",
@@ -12,7 +12,7 @@
     },
     {
       "id": "anatomy",
-      "family": "scroll-driven exploded assembly with animated non-WebGL fallback"
+      "family": "SVG layered assembly animated on native scroll"
     },
     {
       "id": "aperture",
@@ -32,7 +32,6 @@
     }
   ],
   "assets": {
-    "hero": "Original Three.js geometry and inline SVG fallback; no source media",
-    "anatomy": "Original Three.js lens geometry with rounded CSS fallback"
+    "all": "Original illustrations drawn in SVG and CSS; no raster images or video"
   }
 }

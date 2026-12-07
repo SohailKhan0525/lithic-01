@@ -21,6 +21,7 @@ export function Header(){
   const update=()=>{
    pending=0;
    const readingEdge=(mast.current?.offsetHeight??60)+Math.min(140,window.innerHeight*.18);
+   if(mast.current)mast.current.dataset.scrolled=window.scrollY>24?'true':'false';
    let current='';
    for(const [id,el] of sections)if(el&&el.getBoundingClientRect().top<=readingEdge)current=id;
    setChapter(current);
@@ -35,7 +36,7 @@ export function Header(){
    window.removeEventListener('resize',enqueue);
   };
  },[]);
- return <header className="mast" ref={mast}>
+ return <header className="mast" ref={mast} data-scrolled="false">
   <div className="wrap mast-row">
    <a className="brand mast-brand" href="#top" aria-label="LITHIC 01, go to top"><i aria-hidden="true"/>LITHIC <sup>01</sup></a>
    <nav aria-label="Chapters" className="mast-tray" onPointerLeave={()=>setHovered('')}>

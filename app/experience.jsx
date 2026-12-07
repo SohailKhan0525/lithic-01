@@ -10,15 +10,8 @@ export default function Experience(){
   const stage=q('.hero-media');
   const media=gsap.matchMedia();
   const hoverCleanups=[];
-  let hero=null,cut=null,heroProgress=0,cutProgress=.36,dead=false;
-  import('./lens').then(({makeLens})=>{
-    if(dead)return;
-    hero=makeLens(q('#hero-render'));
-    cut=makeLens(q('#cut-render'),true);
-    hero?.set(heroProgress);
-    cut?.set(cutProgress);
-    if(hero)stage.dataset.renderer='webgl';
-  }).catch(()=>{});
+  const visibility=new IntersectionObserver(([entry])=>{stage.dataset.active=entry.isIntersecting?'true':'false';});
+  visibility.observe(stage);
   // Card Spotlight principle: a local, pointer-tracked wash instead of an animated canvas.
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
    document.querySelectorAll('.mini-card,.part,.material-card').forEach(card=>{
@@ -28,39 +21,19 @@ export default function Experience(){
    });
   }
   media.add('(prefers-reduced-motion: no-preference)',()=>{
-    cutProgress=0;
-    cut?.set(cutProgress);
-    const pose={x:0,y:0,p:0};
-    function paintHero(){
-      heroProgress=pose.p;
-      hero?.set(pose.p,pose.x,pose.y);
-      stage.style.setProperty('--hero-turn',(pose.p*8+pose.x*3)+'deg');
-    }
-    const mx=gsap.quickTo(pose,'x',{duration:.8,ease:'power3.out',onUpdate:paintHero});
-    const my=gsap.quickTo(pose,'y',{duration:.8,ease:'power3.out',onUpdate:paintHero});
-    const point=e=>{
-      if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
-      const rect=stage.getBoundingClientRect();
-      mx(2*(e.clientX-rect.left)/rect.width-1);
-      my(2*(e.clientY-rect.top)/rect.height-1);
-    };
-    const center=()=>{mx(0);my(0);};
-    stage.addEventListener('pointermove',point,{passive:true});
-    stage.addEventListener('pointerleave',center);
-    gsap.to(pose,{p:1,ease:'none',onUpdate:paintHero,scrollTrigger:{
-      trigger:'.hero',start:'top top',end:'bottom top',scrub:.55
-    }});
-    // Border Beam principle: one perimeter sweep, then a quiet static border.
-    gsap.timeline({delay:.35})
-     .to('.hero-beam',{opacity:.9,duration:.35},0)
-     .to('.hero-beam',{'--beam':'390deg',ease:'power1.inOut',duration:2.65},0)
-     .to('.hero-beam',{opacity:0,duration:.6},2.13);
-    gsap.timeline({defaults:{duration:1.25,ease:'power3.out'}})
-     .from('.hero h1',{y:23,opacity:.4,clipPath:'inset(0 0 42% 0)'},0)
-     .from('.hero-media',{y:12,opacity:.72},0)
-     .from('.hero-copy p,.hero-copy .actions',{y:13,opacity:.48,stagger:.13},.24);
+    const lines=gsap.utils.toArray('.ray-line');
+    gsap.timeline({defaults:{ease:'power3.out'}})
+      .from('.hero-copy,.hero-description',{y:16,opacity:.58,filter:'blur(6px)',duration:1.1,stagger:.12},0)
+      .from(stage,{y:22,opacity:.72,filter:'blur(7px)',duration:1.36},.06)
+      .from(lines,{strokeDasharray:1,strokeDashoffset:1,duration:1.2,stagger:{each:.075,from:'center'}},.32)
+      .from('.focus-target',{opacity:.16,duration:.9},.78);
+    gsap.timeline({scrollTrigger:{trigger:stage,start:'top 68%',end:'bottom 22%',scrub:.72},defaults:{ease:'none'}})
+      .to('.aperture-upper',{y:26},0).to('.aperture-lower',{y:-26},0)
+      .to('.focus-target',{scale:1.5,svgOrigin:'755 235'},0)
+      .to('.ray-line',{opacity:i=>i<=1||i>=5 ? .16 : 1},0)
+      .to('.ray-packet',{opacity:i=>i<=1||i>=5 ? .10 : .95},0);
     gsap.utils.toArray('[data-reveal]').forEach(el=>{
-      gsap.from(el,{y:25,opacity:.5,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 91%',once:true}});
+      gsap.from(el,{y:22,opacity:.45,filter:'blur(5px)',duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 91%',once:true}});
     });
     const revealCards=(scope,entry)=>{
       const cards=gsap.utils.toArray(scope);
@@ -72,11 +45,11 @@ export default function Experience(){
     revealCards('.material-rail [data-card]',{x:23});
     revealCards('.notes .spec',{y:22});
     const explode={trigger:'.cut-art',start:'top 82%',end:'bottom 34%',scrub:.45};
-    gsap.fromTo('.cut-fallback [data-optic]',{x:i=>(i-1.5)*35},{x:i=>(1.5-i)*11,ease:'none',scrollTrigger:explode});
+    gsap.fromTo('.cut-fallback [data-optic]',{x:i=>(1.5-i)*52},{x:i=>(i-1.5)*14,ease:'none',scrollTrigger:explode});
     const cutStep=q('#cut-step');
     const cutMeter=gsap.quickSetter('.cut-progress i','scaleX');
     ScrollTrigger.create({...explode,onUpdate:self=>{
-      cutProgress=self.progress;cut?.set(cutProgress);cutMeter(cutProgress);
+      const cutProgress=self.progress;cutMeter(cutProgress);
       const state=cutProgress<.12?'Assembled':cutProgress<.88?'Separating':'Exploded';
       if(cutStep.textContent!==state)cutStep.textContent=state;
     }});
@@ -84,16 +57,9 @@ export default function Experience(){
     gsap.to('.swatch',{'--sweep':'110%',stagger:.16,ease:'none',scrollTrigger:{trigger:'.material-viewport',start:'top 91%',end:'bottom 42%',scrub:.58}});
     gsap.from('.spec div',{y:10,opacity:.5,duration:.85,stagger:.10,ease:'power2.out',scrollTrigger:{trigger:'.spec',start:'top 88%',once:true}});
     gsap.to('.closing-glow',{xPercent:-20,yPercent:-10,ease:'none',scrollTrigger:{trigger:'.closing',start:'top bottom',end:'bottom bottom',scrub:.75}});
-    return ()=>{
-      stage.removeEventListener('pointermove',point);
-      stage.removeEventListener('pointerleave',center);
-      heroProgress=0;cutProgress=.36;
-      hero?.set(0);cut?.set(cutProgress);
-      stage.style.removeProperty('--hero-turn');
-    };
   });
   return ()=>{
-    dead=true;media.revert();hero?.dispose();cut?.dispose();hoverCleanups.forEach(fn=>fn());
+    media.revert();visibility.disconnect();hoverCleanups.forEach(fn=>fn());
   };
  },[]);
  return null;
