@@ -1,2 +1,12 @@
-# lithic-01
-LITHIC 01: an original optical design study in Next.js, GSAP, and WebGL.
+# LITHIC / 01
+
+An original, fictional manual lens design study. An eight-section editorial site with a reversible macro film, an exploded WebGL model, and an animated iris.
+
+- Next.js, React, Three.js, and GSAP ScrollTrigger.
+- No checkout, remote runtime media, user data, or API keys.
+- The 8-second film is a local procedural render. Gemini's video tool returned an error and did not produce the deployed film.
+- The 50 mm lens is a concept. The numbers on the plate are not a manufacturing prescription or tested specifications.
+
+Run `npm ci && npm run dev`. Run `npm run build` to generate the static production export. To regenerate the film and poster, use `bash scripts/render-film.sh` with g++, OpenMP, and ffmpeg.
+
+See [the design plan](design-plan.md) for section and motion intent.

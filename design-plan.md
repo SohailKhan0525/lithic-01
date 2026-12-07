@@ -1,0 +1,12 @@
+# LITHIC / 01
+A fictional precision-optics concept for photographers and design readers. The main action is exploring the optical stack; no store or claims of tested performance.
+Direction: wet obsidian, high-gloss amber, paper type, instrument orange. One giant centered wordmark against a circular solid, editorial white space under it. Body alternates an instrument plate with editorial interludes.
+1. Hero: assembled glass; staged mask/line.
+2. Intent: eye-level reading; letters reveal against a line wipe.
+3. Film: one macro orbit; ScrollTrigger seeks within an independently rendered video.
+4. Anatomy: live-rendered interactive 3D cutaway; vertical progress separates four assemblies.
+5. Aperture: code-drawn iris; drive blades off section progress.
+6. Materials: triptych macro code textures; offset parallax.
+7. Field notes: mechanism and dimensions are illustrative; stagger ruled rows.
+8. Final: folded type composition; download the real concept sheet.
+Use responsive sections without wheel interception, keyboard anchors, a no-WebGL SVG plate, and static motion preference support. Test scroll progress and reverse seek in desktop and mobile.
